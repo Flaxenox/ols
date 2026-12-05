@@ -220,7 +220,7 @@ def create_server(config: ServerConfig | None = None) -> OctaveLanguageServer:
             )
 
         async def _background_warm() -> None:
-            server.workspace_index.index_workspace()
+            await asyncio.to_thread(server.workspace_index.index_workspace)
             if server.octave.is_running:
                 await server.introspector.ensure_warmed()
 

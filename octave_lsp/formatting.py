@@ -194,7 +194,10 @@ def _needs_space_between(prev_prev: Token | None, prev: Token, cur: Token) -> bo
         return True
     if prev.kind == TokenKind.RPAREN and cur.kind in (TokenKind.IDENT, TokenKind.LBRACE):
         return True
-    if prev.kind in (TokenKind.IDENT, TokenKind.NUMBER, TokenKind.RPAREN, TokenKind.RBRACKET, TokenKind.RBRACE) and cur.text in ("+", "-", "*", "/", "\\", "^", ".*", "./", ".\\", ".^", "**"):
+    if (
+        prev.kind in (TokenKind.IDENT, TokenKind.NUMBER, TokenKind.RPAREN, TokenKind.RBRACKET, TokenKind.RBRACE)
+        or prev.text in ("'", ".'", "++", "--")
+    ) and cur.text in ("+", "-", "*", "/", "\\", "^", ".*", "./", ".\\", ".^", "**"):
         return True
     if prev.text in ("+", "-", "*", "/", "\\", "^", ".*", "./", ".\\", ".^", "**"):
         return not _is_unary_sign(prev_prev, prev)
@@ -231,11 +234,13 @@ def _compute_formatted_lines(
             continue
         consecutive_blanks = 0
 
-        # Block comment lines (`%{ ... %}`)
+        # Block comment lines (`%{ ... %}` / `#{ ... #}`)
         if in_block_comment:
-            formatted.append(f"{indent_unit * block_depth}{stripped}")
             if stripped.startswith("%}") or stripped.startswith("#}"):
+                formatted.append(f"{indent_unit * block_depth}{stripped}")
                 in_block_comment = False
+            else:
+                formatted.append(raw_line.rstrip())
             continue
 
         if stripped.startswith("%{") or stripped.startswith("#{"):
@@ -413,9 +418,11 @@ def _compute_formatted_lines_preserve_blanks(text: str, indent_unit: str) -> lis
             formatted.append("")
             continue
         if in_block_comment:
-            formatted.append(f"{indent_unit * block_depth}{stripped}")
             if stripped.startswith("%}") or stripped.startswith("#}"):
+                formatted.append(f"{indent_unit * block_depth}{stripped}")
                 in_block_comment = False
+            else:
+                formatted.append(raw_line.rstrip())
             continue
         if stripped.startswith("%{") or stripped.startswith("#{"):
             in_block_comment = True

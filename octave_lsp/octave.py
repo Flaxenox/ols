@@ -185,11 +185,20 @@ class OctaveClient:
 
         Requests are strictly serialized through an async lock using unique
         start/end sentinel markers so concurrent LSP requests never interleave.
+        Automatically restarts the worker once if it died unexpectedly.
         """
         effective_timeout = timeout if timeout is not None else self._request_timeout
         async with self._lock:
-            await self._ensure_started_locked()
-            return await self._send_locked(code, effective_timeout)
+            for attempt in range(2):
+                await self._ensure_started_locked()
+                try:
+                    return await self._send_locked(code, effective_timeout)
+                except OctaveProcessCrashedError:
+                    if attempt == 0:
+                        logger.warning("Octave worker crashed; restarting worker and retrying once")
+                        continue
+                    raise
+            raise OctaveProcessCrashedError("GNU Octave worker process failed.")
 
     async def _ensure_started_locked(self) -> OctaveInfo:
         if self._info is None:

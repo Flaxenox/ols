@@ -5,12 +5,20 @@ build-backend = "hatchling.build"
 [project]
 name = "octave-lsp"
 version = "0.1.0"
-description = "Full GNU Octave Language Server for Zed and LSP clients"
+description = "Full GNU Octave Language Server and Debug Adapter for Zed"
+readme = "README.md"
+license = "GPL-3.0-or-later"
 requires-python = ">=3.11"
+authors = [{ name = "Flaxenox" }]
+keywords = ["octave", "gnu-octave", "lsp", "dap", "zed", "language-server"]
 dependencies = [
     "pygls>=2.0.0",
     "lsprotocol>=2025.0.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/Flaxenox/ols"
+Issues = "https://github.com/Flaxenox/ols/issues"
 
 [project.optional-dependencies]
 dev = [
