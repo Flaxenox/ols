@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Octave: Run Current File",
+    "command": "octave-run",
+    "args": ["file", "$ZED_FILE"],
+    "cwd": "$ZED_DIRNAME",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Octave: Run Selected Code",
+    "command": "octave-run",
+    "args": ["selection", "--file", "$ZED_FILE", "--code", "$ZED_SELECTED_TEXT"],
+    "cwd": "$ZED_DIRNAME",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Octave: Interactive REPL",
+    "command": "octave-run",
+    "args": ["repl", "$ZED_WORKTREE_ROOT"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "reveal": "always"
+  }
+]

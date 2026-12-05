@@ -1,0 +1,18 @@
+id = "octave"
+name = "GNU Octave"
+version = "0.1.0"
+schema_version = 1
+authors = ["flaxenox"]
+description = "Full GNU Octave IDE support for Zed (LSP and DAP backed by GNU Octave CLI)."
+repository = "https://github.com/flaxenox/octave-lsp"
+
+[grammars.matlab]
+repository = "https://github.com/acristoffers/tree-sitter-matlab"
+rev = "574dde565caddf8cf44eec7df3cb89eb96053ed7"
+
+[language_servers.octave-lsp]
+name = "GNU Octave Language Server"
+languages = ["Octave"]
+
+[debug_adapters.octave]
+schema_path = "debug_adapter_schemas/octave.json"

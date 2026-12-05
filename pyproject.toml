@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "octave-lsp"
+version = "0.1.0"
+description = "Full GNU Octave Language Server for Zed and LSP clients"
+requires-python = ">=3.11"
+dependencies = [
+    "pygls>=2.0.0",
+    "lsprotocol>=2025.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+octave-lsp = "octave_lsp.server:main"
+octave-run = "octave_lsp.runner:_cli_run"
+octave-dap = "octave_lsp.debugger:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["octave_lsp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

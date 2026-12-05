@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "request": {
+      "type": "string",
+      "enum": ["launch"],
+      "default": "launch",
+      "description": "Launch a new GNU Octave debug session (attach is not supported by Octave CLI)."
+    },
+    "program": {
+      "type": "string",
+      "description": "Path to the GNU Octave .m script or function file to debug."
+    },
+    "cwd": {
+      "type": "string",
+      "description": "Working directory for the Octave debug session."
+    },
+    "args": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional arguments."
+    },
+    "stopOnEntry": {
+      "type": "boolean",
+      "default": false,
+      "description": "Pause execution on the first line of the program."
+    },
+    "octavePath": {
+      "type": "string",
+      "default": "octave-cli",
+      "description": "Path to the octave-cli executable."
+    }
+  },
+  "required": ["request", "program"]
+}

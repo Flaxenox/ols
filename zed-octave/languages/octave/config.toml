@@ -1,0 +1,13 @@
+name = "Octave"
+grammar = "matlab"
+path_suffixes = ["m"]
+line_comments = ["% ", "# "]
+hard_tabs = false
+tab_size = 2
+autoclose_before = "\"]})'"
+brackets = [
+  { start = "{", end = "}", close = true, newline = false },
+  { start = "[", end = "]", close = true, newline = false },
+  { start = "(", end = ")", close = true, newline = false },
+  { start = "'", end = "'", close = true, newline = false },
+]
