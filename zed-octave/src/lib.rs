@@ -30,26 +30,25 @@ impl OctaveExtension {
         worktree: &zed::Worktree,
     ) -> Result<(String, Vec<String>, Vec<(String, String)>)> {
         let lsp_settings = LspSettings::for_worktree(language_server_id.as_ref(), worktree).ok();
+        let binary_settings = lsp_settings.and_then(|s| s.binary);
 
-        if let Some(settings) = lsp_settings {
-            if let Some(binary) = settings.binary {
-                if let Some(path) = binary.path {
-                    let args = binary
-                        .arguments
-                        .unwrap_or_else(|| vec!["--stdio".to_string()]);
-                    let mut env = worktree.shell_env();
-                    if let Some(extra_env) = binary.env {
-                        for (k, v) in extra_env {
-                            env.push((k, v));
-                        }
-                    }
-                    return Ok((path, args, env));
-                }
+        let (path, mut env) = match binary_settings.as_ref().and_then(|b| b.path.clone()) {
+            Some(path) => (path, worktree.shell_env()),
+            None => self.resolve_tool_binary("octave-lsp", worktree)?,
+        };
+
+        let args = binary_settings
+            .as_ref()
+            .and_then(|b| b.arguments.clone())
+            .unwrap_or_else(|| vec!["--stdio".to_string()]);
+
+        if let Some(extra_env) = binary_settings.and_then(|b| b.env) {
+            for (k, v) in extra_env {
+                env.push((k, v));
             }
         }
 
-        let (path, env) = self.resolve_tool_binary("octave-lsp", worktree)?;
-        Ok((path, vec!["--stdio".to_string()], env))
+        Ok((path, args, env))
     }
 }
 
